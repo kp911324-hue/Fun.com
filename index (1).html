@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fun.com ✨</title>
+<style>
+:root{--ink:#fff;--soft:#e9e1ff;--pink:#ffc4e4;--gold:#ffe9a8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;overflow-x:hidden;color:var(--ink);font-family:system-ui,"Trebuchet MS",sans-serif;background:radial-gradient(ellipse at 50% 5%,#62508d,#29244f 48%,#11132e)}
+.stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;content:"";background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 34% 72%,#fff 98%,transparent),radial-gradient(2px 2px at 81% 24%,#ffe7a3 98%,transparent),radial-gradient(1px 1px at 67% 83%,#fff 98%,transparent),radial-gradient(2px 2px at 91% 64%,#d9caff 98%,transparent);background-size:320px 280px;animation:twinkle 5s ease-in-out infinite alternate}
+.stars:before{transform:translate(80px,40px) scale(1.2);opacity:.4}.stars:after{transform:translate(-40px,90px) scale(.8);opacity:.3}
+@keyframes twinkle{to{opacity:1}}
+.card{width:min(100%,620px);position:relative;z-index:1;text-align:center;padding:clamp(24px,5vw,46px);border:1px solid #ffffff40;border-radius:30px;background:linear-gradient(145deg,#ffffff1c,#ffffff09);box-shadow:0 24px 90px #08071d88,inset 0 1px #ffffff30;backdrop-filter:blur(12px)}
+.moon{font-size:46px;filter:drop-shadow(0 0 18px #ffe7a3);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(5deg)}}
+.tag{color:#e4dcff;letter-spacing:3px;text-transform:uppercase;font-size:.72rem}
+h1{font-size:clamp(2.7rem,10vw,4.4rem);margin:4px 0;background:linear-gradient(90deg,#fff,#ffd6ee,#d8d0ff);color:transparent;background-clip:text;letter-spacing:-2px}
+h2{margin:8px 0 12px;font-size:clamp(1.5rem,6vw,2.1rem)}
+p{color:#eee9ff;line-height:1.6}
+button{border:0;border-radius:999px;padding:13px 22px;margin:7px 4px;font-weight:800;font-size:1rem;cursor:pointer;color:#30234e;background:linear-gradient(100deg,#ffe7a3,#ffc5e4 55%,#d6c8ff);box-shadow:0 8px 25px #e8b9ff35;transition:.2s}
+button:hover{transform:translateY(-2px) scale(1.025)}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.secondary{color:white;background:#ffffff18;border:1px solid #ffffff55;box-shadow:none}
+.panel{display:none;margin-top:20px;padding:20px 15px;border-radius:22px;background:#ffffff12;border:1px solid #ffffff35}
+.panel.active{display:block}
+.progress-wrap{height:8px;background:#ffffff22;border-radius:20px;overflow:hidden;margin:20px 0 7px}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#ffe7a3,#ffc5e4,#d6c8ff);transition:width .4s}
+#stepLabel{font-size:.8rem;color:#d8cff4}
+#starZone{height:185px;position:relative;border-radius:18px;border:1px dashed #ffffff55;background:#ffffff0a;overflow:hidden;margin:15px 0}
+.star{position:absolute;border:0;background:none;box-shadow:none;padding:0;margin:0;font-size:30px;cursor:pointer;filter:drop-shadow(0 0 9px #ffe7a3)}
+.choice{display:block;width:min(100%,360px);margin:10px auto;background:#ffffff18;border:1px solid #ffffff50;color:white;box-shadow:none}
+.choice:hover{background:#ffffff30}
+#feedback{min-height:25px;color:var(--gold);font-weight:700}
+.bigEmoji{font-size:3.5rem;display:block}
+#final{font-size:clamp(2rem,8vw,3.5rem);line-height:1.12;color:#ffe0f0}
+.tiny{font-size:.8rem;color:#cfc6ef;margin-top:24px}
+.confetti{position:fixed;top:-25px;z-index:5;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="card">
+  <div class="moon" aria-hidden="true">🌙</div>
+  <div class="tag">a tiny universe of surprises</div>
+  <h1>fun.com</h1>
+  <p id="welcome">Welcome, brave human! ✨<br>Complete 4 very important challenges to unlock your SUPER SECRET prize.</p>
+  <div class="progress-wrap"><div id="progress"></div></div>
+  <div id="stepLabel">Your magical mission: 0 / 4 completed</div>
+
+  <section id="start" class="panel active">
+    <span class="bigEmoji">🪄</span>
+    <h2>The Great Prize Quest</h2>
+    <p>Warning: this quest requires a little brain power, quick fingers, and absolutely no common sense.</p>
+    <button id="begin">Start my quest ✨</button>
+  </section>
+
+  <section id="task1" class="panel">
+    <h2>⭐ Challenge 1: Catch the stars</h2>
+    <p>Tap 5 magical stars before moving on. Easy… probably.</p>
+    <div id="starZone" aria-label="Star catching area"></div>
+    <p id="starCount">Stars caught: 0 / 5</p>
+    <button id="next1" disabled>Next challenge →</button>
+  </section>
+
+  <section id="task2" class="panel">
+    <h2>🧠 Challenge 2: Brain test</h2>
+    <p>What has hands but cannot clap?</p>
+    <button class="choice" data-answer="clock">A) A clock ⏰</button>
+    <button class="choice" data-answer="robot">B) A robot 🤖</button>
+    <button class="choice" data-answer="octopus">C) An octopus 🐙</button>
+    <p id="brainFeedback" aria-live="polite"></p>
+    <button id="next2" disabled>Next challenge →</button>
+  </section>
+
+  <section id="task3" class="panel">
+    <h2>🕺 Challenge 3: The silly test</h2>
+    <p>Choose your official silly dance move to continue.</p>
+    <button class="choice" data-dance="wiggle">The Legendary Wiggle 🪱</button>
+    <button class="choice" data-dance="moon">Moonwalk of Mystery 🌙</button>
+    <button class="choice" data-dance="chicken">The Invisible Chicken 🐔</button>
+    <p id="danceFeedback" aria-live="polite"></p>
+  </section>
+
+
+  <section id="task4" class="panel">
+    <h2>💌 Challenge 4: Who are you?</h2>
+    <p>Choose the person who sent you this magical challenge!</p>
+    <button class="choice" data-person="boyfriend">My boyfriend 💙</button>
+    <button class="choice" data-person="girlfriend">My girlfriend 💜</button>
+    <button class="choice" data-person="sister">My sister 👧</button>
+    <button class="choice" data-person="brother">My brother 👦</button>
+    <p id="personFeedback" aria-live="polite"></p>
+    <button id="unlock" disabled>Unlock my prize 🎁</button>
+  </section>
+
+  <section id="loading" class="panel">
+    <span class="bigEmoji">🔮</span>
+    <h2>Preparing your legendary prize…</h2>
+    <p id="loadingText">Consulting the magical clouds…</p>
+    <div class="progress-wrap"><div id="loadBar" style="height:100%;width:0;background:linear-gradient(90deg,#ffe7a3,#ffc5e4,#d6c8ff);transition:width .25s"></div></div>
+    <p>Please do not feed the unicorns. 🦄</p>
+  </section>
+
+  <section id="reveal" class="panel">
+    <span class="bigEmoji">🤡🎉</span>
+    <div class="tag">official prize announcement</div>
+    <h2 id="final">THERE IS NOTHING!</h2>
+    <p>🤣🤣🤣 YOU DID ALL THAT FOR NOTHING!</p>
+    <p><strong>WE PRANKED YOU!</strong><br>Your actual prize is… this imaginary trophy. 🏆<br>Thanks for being a good sport!</p>
+    <button id="again" class="secondary">Play again ↻</button>
+  </section>
+  <button id="shareButton" class="secondary" type="button">📲 Share this prank</button>
+  <p id="shareStatus" aria-live="polite" style="font-size:.85rem;min-height:1.3em"></p>
+  <div class="tiny">✨ Made of stardust, giggles & harmless mischief ✨</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let completed=0, caught=0;
+const panels=['start','task1','task2','task3','task4','loading','reveal'];
+function show(id){panels.forEach(p=>$(p).classList.toggle('active',p===id));}
+function progress(n){completed=n;$('progress').style.width=(n/4*100)+'%';$('stepLabel').textContent=`Your magical mission: ${n} / 4 completed`;}
+function confetti(){const pieces=['✨','⭐','💜','🌸','🎉','😂'];for(let i=0;i<45;i++){const b=document.createElement('span');b.className='confetti';b.textContent=pieces[Math.floor(Math.random()*pieces.length)];b.style.left=Math.random()*100+'vw';b.style.animationDelay=Math.random()*.8+'s';b.style.fontSize=(15+Math.random()*18)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),3900);}}
+$('begin').onclick=()=>{show('task1');spawnStar();};
+function spawnStar(){
+  const zone=$('starZone');
+  zone.innerHTML='';
+  caught=0;
+  $('starCount').textContent='Stars caught: 0 / 5';
+  const positions=[[8,12],[68,10],[35,56],[78,62],[12,66]];
+  positions.forEach(([x,y],i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='star';
+    b.textContent='⭐';
+    b.setAttribute('aria-label','Catch star '+(i+1));
+    b.style.left=x+'%';
+    b.style.top=y+'%';
+    b.style.width='48px';
+    b.style.height='48px';
+    b.style.display='grid';
+    b.style.placeItems='center';
+    b.style.touchAction='manipulation';
+    zone.appendChild(b);
+  });
+  zone.onclick=(event)=>{
+    const b=event.target.closest('.star');
+    if(!b || b.dataset.caught==='yes') return;
+    b.dataset.caught='yes';
+    b.textContent='✨';
+    b.disabled=true;
+    b.style.opacity='.55';
+    caught++;
+    $('starCount').textContent=`Stars caught: ${caught} / 5`;
+    if(caught===5){
+      $('next1').disabled=false;
+      $('starCount').textContent='Amazing! All 5 stars caught! 🌟';
+    }
+  };
+}
+$('next1').onclick=()=>{progress(1);show('task2');};
+document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(b.dataset.answer==='clock'){$('brainFeedback').textContent='Correct! A clock has hands. You are suspiciously clever. 😎';$('next2').disabled=false;}else{$('brainFeedback').textContent='Nope! Try again, detective. 🕵️';}});
+$('next2').onclick=()=>{progress(2);show('task3');};
+document.querySelectorAll('[data-dance]').forEach(b=>b.onclick=()=>{
+  $('danceFeedback').textContent='Excellent choice. The unicorn council approves. 🦄';
+  document.querySelectorAll('[data-dance]').forEach(x=>x.disabled=true);
+  setTimeout(()=>{progress(3);show('task4');},450);
+});
+document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{
+  $('personFeedback').textContent='Choice recorded! Your secret prize is almost ready… 😄';
+  document.querySelectorAll('[data-person]').forEach(x=>x.disabled=true);
+  $('unlock').disabled=false;
+});
+$('unlock').onclick=()=>{progress(4);show('loading');const messages=['Counting imaginary diamonds…','Asking a dragon for the password…','Polishing your invisible trophy…','Almost ready…'];let i=0;const bar=$('loadBar');const txt=$('loadingText');const timer=setInterval(()=>{i++;bar.style.width=(i/8*100)+'%';txt.textContent=messages[Math.min(Math.floor(i/2),messages.length-1)];if(i>=8){clearInterval(timer);show('reveal');confetti();}},650);};
+$('shareButton').onclick=async()=>{
+  const shareData={title:'fun.com — The Prank Quest',text:'I found a funny little challenge website. Try it and see what your prize is! 😂',url:location.href};
+  try{
+    if(navigator.share){await navigator.share(shareData);$('shareStatus').textContent='Thanks for sharing! ✨';}
+    else if(navigator.clipboard && location.protocol!=='file:'){await navigator.clipboard.writeText(location.href);$('shareStatus').textContent='Website link copied! Paste it into your Instagram Story or DM. ✨';}
+    else{$('shareStatus').textContent='Once this website has a public link, you can share that link on Instagram.';}
+  }catch(err){if(err.name!=='AbortError')$('shareStatus').textContent='Sharing is unavailable here. Copy the public website link to share it.';}
+};
+$('again').onclick=()=>{caught=0;$('starCount').textContent='Stars caught: 0 / 5';$('next1').disabled=true;$('next2').disabled=true;$('unlock').disabled=true;$('brainFeedback').textContent='';$('danceFeedback').textContent='';$('loadBar').style.width='0';progress(0);
+document.querySelectorAll('[data-dance],[data-person]').forEach(x=>x.disabled=false);
+$('personFeedback').textContent='';
+$('unlock').disabled=true;
+show('start');};
+</script>
+</body>
+</html>
